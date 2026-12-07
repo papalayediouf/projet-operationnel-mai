@@ -1,0 +1,68 @@
+### Créer un client
+POST http://localhost:8080/api/v1/clients
+Content-Type: application/json
+
+{ "firstname": "Awa", "lastname": "Diop", "email": "awa@test.sn" }
+
+### Email déjà utilisé -> 409
+POST http://localhost:8080/api/v1/clients
+Content-Type: application/json
+
+{ "firstname": "Awa", "lastname": "Diop", "email": "awa@test.sn" }
+
+### Données invalides -> 400
+POST http://localhost:8080/api/v1/clients
+Content-Type: application/json
+
+{ "firstname": "", "lastname": "Diop", "email": "pasunemail" }
+
+### Lister les clients
+GET http://localhost:8080/api/v1/clients
+
+### Modifier un client
+PUT http://localhost:8080/api/v1/clients/1
+Content-Type: application/json
+
+{ "firstname": "Awa", "lastname": "Ndiaye", "email": "awa@test.sn" }
+
+### Créer un produit
+POST http://localhost:8080/api/v1/products
+Content-Type: application/json
+
+{ "name": "Clavier", "description": "Clavier USB", "price": 5000, "stock": 10 }
+
+### Créer un 2e produit
+POST http://localhost:8080/api/v1/products
+Content-Type: application/json
+
+{ "name": "Souris", "description": "Souris sans fil", "price": 2500, "stock": 3 }
+
+### Lister les produits
+GET http://localhost:8080/api/v1/products
+
+### Passer une commande
+POST http://localhost:8080/api/v1/orders
+Content-Type: application/json
+
+{
+  "clientId": 1,
+  "items": [
+    { "productId": 1, "quantite": 2 },
+    { "productId": 2, "quantite": 3 }
+  ]
+}
+
+### Stock insuffisant -> 409
+POST http://localhost:8080/api/v1/orders
+Content-Type: application/json
+
+{ "clientId": 1, "items": [ { "productId": 2, "quantite": 1 } ] }
+
+### Voir une commande
+GET http://localhost:8080/api/v1/orders/1
+
+### Commandes d'un client
+GET http://localhost:8080/api/v1/clients/1/orders
+
+### Annuler une commande (remise en stock)
+DELETE http://localhost:8080/api/v1/orders/1
